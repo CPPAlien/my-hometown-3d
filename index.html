@@ -1,5 +1,45 @@
-<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>院落漫游</title>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'self' blob: data:">
+<title>院落漫游 · V43</title>
 <style>
-*{touch-action:none;user-select:none}body{margin:0;background:#cedfe5;color:white;font:15px system-ui}canvas{display:block}nav,aside,#pad,button{background:#162e30cf;border:1px solid #ffffff55;border-radius:28px;padding:6px;color:white}nav,aside,#pad,section{position:fixed}nav{top:5%;left:50%;transform:translateX(-50%);white-space:nowrap}button{font:inherit;padding:10px 16px;cursor:pointer;background:transparent;border:0}#tour,button:active{background:#f9dfad;color:#283833}aside{bottom:28%;left:50%;transform:translateX(-50%);white-space:nowrap;padding:8px 14px;font-size:13px}#pad,section{bottom:7%}#pad{left:7%;width:100px;height:100px;border-radius:50%;display:grid;place-items:center;background:#152c3055}b{background:#fff9e4;width:42px;height:42px;border-radius:50%}section{right:7%}section button{display:block;background:#162e30cf;margin:6px;font-size:20px}
+:root{color-scheme:dark;--dark:#152924df;--warm:#f6dfae;--line:1px solid #fff4}
+*{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+body{margin:0;color:#fff;background:#c6d4db;font:15px system-ui,sans-serif;overflow:hidden}
+canvas{display:block;cursor:grab}canvas:active{cursor:grabbing}
+header,aside,#pad,section,footer{position:fixed;z-index:2}
+header,aside,nav,footer,section{border:var(--line);background:var(--dark);backdrop-filter:blur(14px);box-shadow:0 4px 22px #13282620}
+header,footer,aside{left:50%;transform:translateX(-50%);white-space:nowrap;border-radius:32px}
+header{top:max(18px,env(safe-area-inset-top));display:flex;align-items:center;padding:5px;gap:2px}
+button{font:inherit;color:inherit;border:0;border-radius:30px;padding:11px 16px;background:none;cursor:pointer}
+button:focus-visible{outline:2px solid var(--warm)}
+button:active,button:hover,button[aria-pressed=true]{background:#ffffff25}
+#tour{background:var(--warm);color:#20352f;font-weight:600;padding:11px 18px}
+nav{position:absolute;top:calc(100% + 7px);right:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:22px;padding:7px}
+nav button{text-align:left}
+[hidden]{display:none!important}
+aside{top:49%;padding:11px 18px;font-size:14px;pointer-events:none}
+footer{bottom:max(19px,env(safe-area-inset-bottom));font-size:13px;padding:9px 17px;pointer-events:none;letter-spacing:.02em}
+#pad,section{bottom:max(66px,calc(44px + env(safe-area-inset-bottom)));opacity:.83}
+#pad{left:max(5vw,env(safe-area-inset-left));width:108px;height:108px;border-radius:50%;background:#1029244a;border:1.5px solid #fffc;display:grid;place-items:center;box-shadow:inset 0 0 0 9px #ffffff13}
+#pad b{background:#fff8e9;width:40px;height:40px;border-radius:50%;box-shadow:0 2px 12px #192f2a45}
+section{right:max(5vw,env(safe-area-inset-right));padding:3px;border-radius:30px}
+section button{display:block;font-size:24px;width:48px;height:49px;padding:0}
+@media(pointer:fine){#pad,section{opacity:.57;bottom:5vh}#pad:hover,section:hover{opacity:1}}
+@media(max-width:480px),(max-height:480px){header{font-size:14px;gap:0}button{padding:10px 12px}#tour{padding:10px 14px}}
+@media(max-width:355px){button{padding:10px 8px}#tour{padding:10px}}
+@media(max-height:480px){header{top:8px}#pad,section{bottom:14px}nav button{padding:8px 12px}footer{bottom:10px}}
 </style>
-<canvas></canvas><nav><button id="reset">复位</button><button id="tour">沿阶到门前</button><button id="wide">全景</button></nav><aside>正在载入院落…</aside><div id="pad"><b></b></div><section><button id="up">↑</button><button id="down">↓</button></section><script type="module" src="./walk.js"></script></html>
+</head>
+<body>
+<canvas aria-label="三维院落，拖动转向"></canvas>
+<header><button id="reset">复位</button><button id="tour">沿阶到门前</button><button id="wide">全景</button><button id="views" aria-expanded="false">机位 ﹀</button><nav hidden></nav></header>
+<aside role="status">正在载入院落…</aside>
+<div id="pad" aria-label="移动摇杆"><b></b></div>
+<section><button id="up" aria-label="升高">↑</button><button id="down" aria-label="降低">↓</button></section>
+<footer hidden></footer>
+<script src="./walk.js?v=43"></script>
+</body></html>

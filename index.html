@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'self' blob: data:">
-<title>院落漫游 · V43</title>
+<title>院落漫游 · V44</title>
 <style>
 :root{color-scheme:dark;--dark:#152924df;--warm:#f6dfae;--line:1px solid #fff4}
 *{box-sizing:border-box;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
@@ -19,7 +19,7 @@ button:focus-visible{outline:2px solid var(--warm)}
 button:active,button:hover,button[aria-pressed=true]{background:#ffffff25}
 #tour{background:var(--warm);color:#20352f;font-weight:600;padding:11px 18px}
 nav{position:absolute;top:calc(100% + 7px);right:0;display:grid;grid-template-columns:1fr 1fr;gap:4px;border-radius:22px;padding:7px}
-nav button{text-align:left}
+nav button{text-align:center}nav{overflow:auto;max-height:calc(100dvh - 98px);touch-action:pan-y;min-width:174px}nav button{touch-action:pan-y}
 [hidden]{display:none!important}
 aside{top:49%;padding:11px 18px;font-size:14px;pointer-events:none}
 footer{bottom:max(19px,env(safe-area-inset-bottom));font-size:13px;padding:9px 17px;pointer-events:none;letter-spacing:.02em}
@@ -32,6 +32,7 @@ section button{display:block;font-size:24px;width:48px;height:49px;padding:0}
 @media(max-width:480px),(max-height:480px){header{font-size:14px;gap:0}button{padding:10px 12px}#tour{padding:10px 14px}}
 @media(max-width:355px){button{padding:10px 8px}#tour{padding:10px}}
 @media(max-height:480px){header{top:8px}#pad,section{bottom:14px}nav button{padding:8px 12px}footer{bottom:10px}}
+@media(max-height:480px){nav{grid-template-columns:repeat(3,1fr);min-width:235px}}
 </style>
 </head>
 <body>
@@ -41,5 +42,5 @@ section button{display:block;font-size:24px;width:48px;height:49px;padding:0}
 <div id="pad" aria-label="移动摇杆"><b></b></div>
 <section><button id="up" aria-label="升高">↑</button><button id="down" aria-label="降低">↓</button></section>
 <footer hidden></footer>
-<script src="./walk.js?v=43"></script>
+<script src="./walk.js?v=44"></script>
 </body></html>
